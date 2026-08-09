@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#79c96b" />
+    <meta name="description" content="Sprout Hollow — a tiny, cheerful build-and-grow game." />
+    <title>Sprout Hollow</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='34' r='24' fill='%23ffd45c'/%3E%3Cpath d='M31 26C20 26 16 16 17 10c9 0 15 5 15 14 3-10 10-14 18-13 0 9-7 16-18 16v9' fill='%2355a853' stroke='%233f7e43' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <main id="game" aria-label="Sprout Hollow game">
+      <header class="topbar">
+        <div class="brand" aria-label="Sprout Hollow">
+          <span class="brand-leaf" aria-hidden="true">🌱</span>
+          <div><b>SPROUT</b><span>HOLLOW</span></div>
+        </div>
+
+        <div class="resource-bar">
+          <div class="resource-pill sun-pill" aria-label="Sun drops">
+            <span class="resource-icon" aria-hidden="true">☀</span>
+            <strong id="sun-count">3</strong>
+          </div>
+          <div class="resource-pill heart-pill" aria-label="Friendship leaves">
+            <span class="resource-icon" aria-hidden="true">♥</span>
+            <strong id="leaf-count">0</strong>
+          </div>
+          <button id="sound-button" class="round-button" aria-label="Turn sound off" title="Sound">♪</button>
+          <button id="reset-button" class="round-button" aria-label="Start a new garden" title="New garden">↻</button>
+        </div>
+      </header>
+
+      <section class="level-path" aria-label="Growth progress">
+        <div class="level-badge"><small>GARDEN</small><strong id="level-number">1</strong></div>
+        <div class="level-track"><div id="level-fill" class="level-fill"></div></div>
+        <div id="next-unlock" class="next-unlock"><span>⛲</span><small>next</small></div>
+      </section>
+
+      <section id="world" class="world" aria-label="Your growing hollow">
+        <div class="sky-decor" aria-hidden="true">
+          <span class="cloud cloud-one">☁</span><span class="cloud cloud-two">☁</span>
+          <span class="bird bird-one">⌁</span><span class="bird bird-two">⌁</span>
+        </div>
+
+        <div id="far-island" class="far-island locked" aria-hidden="true">
+          <div class="far-island-top"></div>
+          <div class="far-island-edge"></div>
+          <span class="far-tree">🌳</span>
+          <button id="moon-plot" class="plot moon-plot hidden" type="button" aria-label="Moonberry garden bed"></button>
+        </div>
+        <div id="bridge" class="bridge hidden" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+        <div class="island-shadow" aria-hidden="true"></div>
+        <div class="island">
+          <div class="island-edge"></div>
+          <div class="island-top">
+            <span class="grass g1"></span><span class="grass g2"></span><span class="grass g3"></span>
+            <span class="flower f1">✿</span><span class="flower f2">✿</span><span class="flower f3">✿</span>
+            <span class="rock r1"></span><span class="rock r2"></span>
+          </div>
+
+          <div id="home" class="home" aria-label="Pip's cottage">
+            <div class="chimney"></div><div class="roof"></div><div class="house-body"><span class="window">✦</span><span class="door"></span></div>
+          </div>
+
+          <div id="fountain" class="building fountain hidden" aria-label="Rainbell Fountain">
+            <span class="fountain-drop">◆</span><div class="fountain-bowl"></div><div class="fountain-base"></div>
+          </div>
+          <div id="bakery" class="building bakery hidden" aria-label="Sunny Oven">
+            <span class="bakery-smoke">○</span><div class="bakery-roof"></div><div class="bakery-body"><span>♡</span></div>
+          </div>
+          <div id="treehouse" class="building treehouse hidden" aria-label="Grand Treehouse">
+            <div class="tree-crown">✦</div><div class="tree-room"><span>★</span></div><div class="tree-trunk"></div>
+          </div>
+
+          <div id="plots" class="plots" aria-label="Garden beds">
+            <button class="plot berry-plot empty first-plot" data-plot-id="berry-1" type="button" aria-label="Empty sunberry garden bed">
+              <span class="soil-lines"></span><span class="plant"></span><span class="plot-sparkles">✦</span>
+            </button>
+          </div>
+
+          <div id="pip" class="pip" aria-label="Pip the garden helper">
+            <span class="pip-ear left"></span><span class="pip-ear right"></span><span class="pip-head"><i></i></span><span class="pip-body"></span><span class="pip-shadow"></span>
+          </div>
+          <div id="pip-bubble" class="pip-bubble" aria-live="polite"><span class="bubble-visual">🌱</span><b>Tap the garden!</b></div>
+        </div>
+
+        <div id="floaters" class="floaters" aria-hidden="true"></div>
+        <div id="celebration" class="celebration" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="build-dock" aria-label="Things to build">
+        <div class="dock-heading">
+          <span class="hammer-icon" aria-hidden="true">🔨</span>
+          <div><small>MAKE IT GROW</small><strong id="dock-message">Your first garden is ready</strong></div>
+        </div>
+        <div id="build-cards" class="build-cards"></div>
+      </section>
+    </main>
+
+    <div id="welcome" class="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+      <div class="welcome-sun" aria-hidden="true">☀</div>
+      <div class="welcome-card">
+        <div class="welcome-scene" aria-hidden="true"><span>🌱</span><i>✿</i><b>☁</b></div>
+        <p class="eyebrow">A TINY WORLD FOR YOU</p>
+        <h1 id="welcome-title">Sprout Hollow</h1>
+        <p>Plant a little. Build a lot. Make a happy place.</p>
+        <button id="play-button" class="play-button" type="button"><span>▶</span> PLAY</button>
+      </div>
+    </div>
+
+    <div id="reset-dialog" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+      <div class="modal-card">
+        <span class="modal-icon">🌱</span>
+        <h2 id="reset-title">Start a fresh hollow?</h2>
+        <p>Your current garden will make room for a brand-new one.</p>
+        <div class="modal-actions"><button id="cancel-reset">Keep it</button><button id="confirm-reset" class="danger-soft">Start fresh</button></div>
+      </div>
+    </div>
+
+    <noscript>This game needs JavaScript turned on to grow.</noscript>
+  </body>
+</html>
