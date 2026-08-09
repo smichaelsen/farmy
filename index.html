@@ -23,7 +23,7 @@
             <span class="resource-icon" aria-hidden="true">☀</span>
             <strong id="sun-count">3</strong>
           </div>
-          <div class="resource-pill heart-pill" aria-label="Friendship leaves">
+          <div class="resource-pill heart-pill" aria-label="Hollow joy: 0">
             <span class="resource-icon" aria-hidden="true">♥</span>
             <strong id="leaf-count">0</strong>
           </div>
@@ -33,8 +33,8 @@
       </header>
 
       <section class="level-path" aria-label="Growth progress">
-        <div class="level-badge"><small>GARDEN</small><strong id="level-number">1</strong></div>
-        <div class="level-track"><div id="level-fill" class="level-fill"></div></div>
+        <div class="level-badge"><small>HOLLOW</small><strong id="level-number">1</strong></div>
+        <div class="level-track" role="progressbar" aria-label="Progress to the next Hollow level" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><div id="level-fill" class="level-fill"></div></div>
         <div id="next-unlock" class="next-unlock"><span>⛲</span><small>next</small></div>
       </section>
 
@@ -77,14 +77,15 @@
 
           <div id="plots" class="plots" aria-label="Garden beds">
             <button class="plot berry-plot empty first-plot" data-plot-id="berry-1" type="button" aria-label="Empty sunberry garden bed">
-              <span class="soil-lines"></span><span class="plant"></span><span class="plot-sparkles">✦</span>
+              <span class="soil-lines"></span><span class="plant"></span><span class="water-drops">◆ ◆</span><span class="plot-sparkles">✦</span>
             </button>
           </div>
 
           <div id="pip" class="pip" aria-label="Pip the garden helper">
             <span class="pip-ear left"></span><span class="pip-ear right"></span><span class="pip-head"><i></i></span><span class="pip-body"></span><span class="pip-shadow"></span>
+            <div id="pip-bubble" class="pip-bubble" aria-live="polite"><span class="bubble-visual">🌱</span><b>Tap the soil patch!</b></div>
           </div>
-          <div id="pip-bubble" class="pip-bubble" aria-live="polite"><span class="bubble-visual">🌱</span><b>Tap the garden!</b></div>
+          <div id="hollow-party" class="hollow-party hidden" aria-hidden="true"><span class="party-bunting">● ◆ ● ◆ ●</span><i class="party-pal p1"></i><i class="party-pal p2"></i><i class="party-pal p3"></i></div>
         </div>
 
         <div id="floaters" class="floaters" aria-hidden="true"></div>
@@ -100,7 +101,7 @@
       </section>
     </main>
 
-    <div id="welcome" class="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <div id="welcome" class="welcome closed" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
       <div class="welcome-sun" aria-hidden="true">☀</div>
       <div class="welcome-card">
         <div class="welcome-scene" aria-hidden="true"><span>🌱</span><i>✿</i><b>☁</b></div>
